@@ -17,4 +17,5 @@ the GalliumCompute program binaries.
     * [AMD Catalyst OpenCL handling](ClrxAsmAmd)
     * [GalliumCompute handling](ClrxAsmGallium)
 * [CLRXWrapper](ClrxWrapper)
+
 ---
