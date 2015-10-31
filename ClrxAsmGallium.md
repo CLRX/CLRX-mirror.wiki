@@ -33,7 +33,7 @@ Syntax: .arg ARGTYPE, SIZE[, TARGETSIZE[, ALIGNMENT[, NUMEXT[, SEMANTIC]]]]
 Adds kernel argument definition. Must be inside argument configuration.
 First argument is type:
 
-* scalar - scalar value
+* scalar - scalar value (including vector values likes uint4)
 * contant - constant pointer (32-bit ???)
 * global - global pointer (64-bit)
 * local - local pointer
@@ -63,6 +63,8 @@ Example argument definition:
 ```
 .arg scalar, 4, 4, 4, zext, general
 .arg global, 8, 8, 8, zext, general
+.arg scalar, 2, 4, 4, sext, general # short
+.arg scalar, 16, 16, 16, zext, general # uint4 or double2
 .arg scalar, 4, 4, 4, zext, griddim # shortcut: .arg griddim
 .arg scalar, 4, 4, 4, zext, gridoffset # shortcut .arg gridoffset
 ```
