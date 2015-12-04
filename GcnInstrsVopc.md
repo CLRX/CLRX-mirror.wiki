@@ -1,6 +1,6 @@
 ## GCN ISA VOPC/VOP3 instructions
 
-VOPC instructions can be encoded in the VOPC encoding and the VOP3A/VOP3B encoding.
+VOPC instructions can be encoded in the VOPC encoding and the VOP3A encoding.
 List of fields for VOPC encoding:
 
 Bits  | Name     | Description
@@ -18,9 +18,7 @@ Bits  | Name     | Description
 ------|----------|------------------------------
 0-7   | SDST     | Scalar destination operand
 8-10  | ABS      | Absolute modifiers for source operands (VOP3A)
-8-14  | SDST     | Scalar destination operand (VOP3B)
 11    | CLAMP    | CLAMP modifier (VOP3A)
-15    | CLAMP    | CLAMP modifier (VOP3B)
 17-25 | OPCODE   | Operation code
 26-31 | ENCODING | Encoding type. Must be 0b110100
 32-40 | SRC0     | First (scalar or vector) source operand
@@ -35,7 +33,6 @@ Bits  | Name     | Description
 ------|----------|------------------------------
 0-7   | SDST     | Scalar destination operand
 8-10  | ABS      | Absolute modifiers for source operands (VOP3A)
-8-14  | SDST     | Scalar destination operand (VOP3B)
 15    | CLAMP    | CLAMP modifier
 16-25 | OPCODE   | Operation code
 26-31 | ENCODING | Encoding type. Must be 0b110100
@@ -109,7 +106,7 @@ Opcode offset | OP16 name | Description
 10 (0xa)      | NLG       | SDST(LANEID) = !((TYPE)SRC0 != (TYPE)SRC1)
 11 (0xb)      | NGT       | SDST(LANEID) = !((TYPE)SRC0 > (TYPE)SRC1)
 12 (0xc)      | NLE       | SDST(LANEID) = !((TYPE)SRC0 <= (TYPE)SRC1)
-13 (0xd)      | NEG       | SDST(LANEID) = !((TYPE)SRC0 == (TYPE)SRC1)
+13 (0xd)      | NEQ       | SDST(LANEID) = !((TYPE)SRC0 == (TYPE)SRC1)
 14 (0xe)      | NLT       | SDST(LANEID) = !((TYPE)SRC0 < (TYPE)SRC1)
 15 (0xf)      | TRU, T    | SDST(LANEID) = 1
 
@@ -179,16 +176,19 @@ V_CMP_LT_U32 VCC, V0, V1  # V0<V1
 V_CMPX_EQ_U32 VCC, V0, V1 # V0==V1, store result to EXEC, signal for any sNaN
 ```
 
-Table of class instructions:
+### Class instructions
+
+List of class instructions:
 
 #### V_CMP_CLASS_F16
 
 Opcode: 20 (0x14) for GCN 1.2  
 Syntax VOPC: V_CMP_CLASS_F16 VCC, SRC0, SRC1  
 Syntax VOP3: V_CMP_CLASS_F16 SDST, SRC0, SRC1  
-Operation: Check whether SSRC0 half floating point value belongs to one of specified class.
+Operation: Check whether SRC0 half floating point value belongs to one of specified class.
 Classes are specified as set bits in SRC1. If that condition is satisfied then store
 1 to bit of SDST with number of current lane id, otherwise clear that bit.
+This instruction doesn't raise exception under any circumstances.
 No flushing denormalized values for SRC0. List of classes:
 
 Bit | Description
@@ -209,9 +209,10 @@ Bit | Description
 Opcode: 21 (0x15) for GCN 1.2  
 Syntax VOPC: V_CMPX_CLASS_F16 VCC, SRC0, SRC1  
 Syntax VOP3: V_CMPX_CLASS_F16 SDST, SRC0, SRC1  
-Operation: Check whether SSRC0 half floating point value belongs to one of specified class.
+Operation: Check whether SRC0 half floating point value belongs to one of specified class.
 Classes are specified as set bits in SRC1. If that condition is satisfied then store
 1 to bit of SDST and EXEC with number of current lane id, otherwise clear that bit.
+This instruction doesn't raise exception under any circumstances.
 No flushing denormalized values for SRC0. List of classes:
 
 Bit | Description
@@ -233,9 +234,10 @@ Bit | Description
 Opcode: 136 (0x88) for GCN 1.0/1.1; 16 (0x10) for GCN 1.2  
 Syntax VOPC: V_CMP_CLASS_F32 VCC, SRC0, SRC1  
 Syntax VOP3: V_CMP_CLASS_F32 SDST, SRC0, SRC1  
-Operation: Check whether SSRC0 single floating point value belongs to one of specified class.
+Operation: Check whether SRC0 single floating point value belongs to one of specified class.
 Classes are specified as set bits in SRC1. If that condition is satisfied then store
 1 to bit of SDST with number of current lane id, otherwise clear that bit.
+This instruction doesn't raise exception under any circumstances.
 No flushing denormalized values for SRC0. List of classes:
 
 Bit | Description
@@ -256,9 +258,10 @@ Bit | Description
 Opcode: 152 (0x98) for GCN 1.0/1.1; 17 (0x11) for GCN 1.2  
 Syntax VOPC: V_CMPX_CLASS_F32 VCC, SRC0, SRC1  
 Syntax VOP3: V_CMPX_CLASS_F32 SDST, SRC0, SRC1  
-Operation: Check whether SSRC0 single floating point value belongs to one of specified class.
+Operation: Check whether SRC0 single floating point value belongs to one of specified class.
 Classes are specified as set bits in SRC1. If that condition is satisfied then store
 1 to bit of SDST and EXEC with number of current lane id, otherwise clear that bit.
+This instruction doesn't raise exception under any circumstances.
 No flushing denormalized values for SRC0. List of classes:
 
 Bit | Description
@@ -279,9 +282,10 @@ Bit | Description
 Opcode: 168 (0xa8) for GCN 1.0/1.1; 18 (0x12) for GCN 1.2  
 Syntax VOPC: V_CMP_CLASS_F64 VCC, SRC0, SRC1(2)  
 Syntax VOP3: V_CMP_CLASS_F64 SDST, SRC0(2), SRC1(2)  
-Operation: Check whether SSRC0 double floating point value belongs to one of specified class.
+Operation: Check whether SRC0 double floating point value belongs to one of specified class.
 Classes are specified as set bits in SRC1. If that condition is satisfied then store
 1 to bit of SDST with number of current lane id, otherwise clear that bit.
+This instruction doesn't raise exception under any circumstances.
 No flushing denormalized values for SRC0. List of classes:
 
 Bit | Description
@@ -302,9 +306,10 @@ Bit | Description
 Opcode: 184 (0xb8) for GCN 1.01/1.1; 19 (0x13) for GCN 1.2  
 Syntax VOPC: V_CMPX_CLASS_F64 VCC, SRC0(2), SRC1(2)  
 Syntax VOP3: V_CMPX_CLASS_F64 SDST, SRC0(2), SRC1(2)  
-Operation: Check whether SSRC0 double floating point value belongs to one of specified class.
+Operation: Check whether SRC0 double floating point value belongs to one of specified class.
 Classes are specified as set bits in SRC1. If that condition is satisfied then store
 1 to bit of SDST and EXEC with number of current lane id, otherwise clear that bit.
+This instruction doesn't raise exception under any circumstances.
 No flushing denormalized values for SRC0. List of classes:
 
 Bit | Description
