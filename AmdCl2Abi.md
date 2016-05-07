@@ -23,10 +23,10 @@ be applied:
 argument's pointer.
 * if usesetup enabled, then 8 user data registers will be used. 4-5 user data are kernel
 setup pointer. 6-7 user data regs are argument's pointer.
-* if useenqueue enabled, then 10 user data registers will be used. 4-5 user data are kernel
-setup pointer. 6-7 user data regs are argument's pointer.
-* if useenqueue enabled, then 12 user data registers will be used. 4-5 user data are kernel
-setup pointer. 6-7 user data regs are argument's pointer.
+* if useenqueue enabled, then 10 user data registers will be used. 4-5 user data regs
+are kernel setup pointer. 6-7 user data regs are argument's pointer.
+* if useenqueue enabled, then 12 user data registers will be used. 4-5 user data regs
+are kernel setup pointer. 8-9 user data regs are argument's pointer.
 
 ### Argument passing and kernel setup
 
@@ -100,3 +100,16 @@ First four scalar registers holds scratch buffer descriptor.
 s[n+enabled_dims+tgsize] register holds wavefront offset to scratch buffer.
 where n is userdatanum, enabled_dims is number of enabled dimensions, tgsize is
 1 if tgsize is enabled, otherwise is 0.
+
+### Flat access
+
+By default, FLAT instructions read or write values from main memory.
+Generic addressing (usegeneric) allow to access to LDS and scratch buffer by using
+FLAT instructions. A following rules gives ability to correctly setting up that mechanism.
+Registers S[6-7] holds special buffer that hold a LDS and scratch buffer base addresses for
+FLAT instructions.
+10 dword of that buffer holds 32-63 bits of LDS base address for FLAT instructions.
+11 dword of that buffer holds 32-63 bits of scratch buffer base address for
+FLAT instructions.
+Register S10 holds base scratch buffer offset for FLAT_SCRATCH. Register S11 holds
+size of scratch per thread (for FLAT_SCRATCH).
