@@ -86,8 +86,13 @@ is root of next defined scopes. The scope can be opened by using `.scope` pseudo
 they can be closed by using `.ends` or `.endscope`. We distinguish scope to two types:
 normal and local scopes.
 The local scopes doesn't have name and they exists only to first close.
-The scopes are organized in tree where
-global scope is root of tree. During searching object, an assembler begins from
+
+If scope will be opened, any object in this scope will directly available (by simple name).
+Next available object is in used scopes (declared by `.using` pseudo-op)
+begins from last 'using' to 'first'.
+
+The scopes are organized in tree where global scope is root of tree.
+During searching object, an assembler begins from
 top (current) scope and ends at global scope. In every scope, it is possible to
 start using object from other scopes (by `.using` pseudo-op).
 While searching at scope stack level, an assembler firstly search that scope and
@@ -98,10 +103,12 @@ Example of using scopes:
 ```
 .scope ala  # open scope 'ala', parent is global scope
     sym1 = 4
+    sym2 = 11
     .byte sym1 # put 4
     .scope child   # open scope child, parent is 'ala'
         sym1 = 5
         .byte sym1 # put 5
+        .byte sym2 # put 11, sym2 in global scope
     .ends
     .scope      # open local scope
         sym1 = 8
@@ -119,18 +126,21 @@ Example of 'usings':
 .ends
 .scope another  # open scope 'ala', parent is global scope
     sym2 = 6
+    sym3 = 15
 .ends
 .using ala      # start using 'ala'
-.byte sym2      # put 4, sym1 from scope 'ala'
+.byte sym2      # put 4, sym2 from scope 'ala'
 .scope ula
     .using another  # start using 'another'
-    .byte sym2  # put 6, sym1 from scope 'another'
+    .byte sym2  # put 6, sym2 from scope 'another'
 .ends
 .byte sym2      # put 4, sym1 from scope 'ala'
 .scope ula
     .using ala # start using 'ala'
-    .byte sym2  # put 4, sym1 from scope 'ala', because 'ala' is last declared
+    .byte sym2  # put 4, sym2 from scope 'ala', because 'ala' is last declared
+    .byte sym3  # put 11, sym3 from scope 'another'
 .ends
+::ala::sym2 = 7 # redefine sym2 in scope 'ala'
 ```
 
 The names of the object can have the scope path. Scope path is way to particular scope in
@@ -154,7 +164,9 @@ sym1 = 9
 
 The setting symbols, labels, if simple name is given (without scope path) always
 create object in the current scope. Any call of object (even if not defined) always
-start searching through scope tree.
+start searching through scope tree. It is possible to call to symbols
+in scope which doesn't already exists (just they will be created with object while calling).
+After that call, symbol can be defined.
 
 The algorithm of searching the object is bit sophisticated:
 
@@ -164,12 +176,15 @@ The algorithm of searching the object is bit sophisticated:
 1.3. If scope begins from `::`, then first scope element in global scope  
 1.4. Otherwise, find scope element begins from current scope going to shallower
 level of tree (finally to global scope).  
-1.5. If scope is not found, then create at global scope (if scope path begins `::`) or
-  current scope.  
+1.5. If scopes are not found, then create then at global scope (if scope path begins `::`)
+or current scope.  
 2. Find object in that scope, if not found:  
 2.1. Find in 'usings' begins from last and ends at first.  
 3. Go to parent scope if not global scope and no scope path.
 If global scope the end searching.
+
+The special symbol `.` is always global. Any `.` in any place always calls this
+same counter.
 
 ### Sections
 
