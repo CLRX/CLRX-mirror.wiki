@@ -27,7 +27,7 @@ begins from `/*` and terminates at `*/`.
 Names of pseudo-operations, macro names (if option macrocase enabled),
 processors instructions and other names
 (for example: argument type, gpu device type) are case-insensitive. Symbol names,
-kernel names, and section names are case-sensitive.
+kernel names,section names and scope names are case-sensitive.
 
 ### Symbols
 
@@ -80,8 +80,9 @@ s_add_u32 s1,s2,lit(4.0)    # encode 4.0 as literal (two 32-bit words)
 
 ### Scopes
 
-New feature is the visibility's scopes. The scope concern's symbols, labels
-(except local labels), regvars.  At start, the assembler create the global scope, that
+New feature is the visibility's scopes. The scopes concerns symbols, labels
+(except local labels), regvars. The macros, kernels and sections are still global.
+ At start, the assembler create the global scope, that
 is root of next defined scopes. The scope can be opened by using `.scope` pseudo-op and
 they can be closed by using `.ends` or `.endscope`. We distinguish scope to two types:
 normal and local scopes.
@@ -92,6 +93,7 @@ Next available object is in used scopes (declared by `.using` pseudo-op)
 begins from last 'using' to 'first'.
 
 The scopes are organized in tree where global scope is root of tree.
+This feature, allow to nest scopes (even named scopes inside local scopes).
 During searching object, an assembler begins from
 top (current) scope and ends at global scope. In every scope, it is possible to
 start using object from other scopes (by `.using` pseudo-op).
@@ -108,7 +110,7 @@ Example of using scopes:
     .scope child   # open scope child, parent is 'ala'
         sym1 = 5
         .byte sym1 # put 5
-        .byte sym2 # put 11, sym2 in global scope
+        .byte sym2 # put 11, sym2 in 'ala' scope
     .ends
     .scope      # open local scope
         sym1 = 8
@@ -203,7 +205,7 @@ Any symbol that refer to some code place refer to sections. Between switching ke
 global layout, the last used sections are stored. Next usage of kernel or global layout
 causes switching to this last section.
 
-Special type of sections is configuragle sections. These section does not hold any
+Special type of sections is configurable sections. These section does not hold any
 content (bytes), instead they stores configuration of the kernel or program which
 is defined by specific pseudo operations. Any putting data to these sections is illegal.
 
