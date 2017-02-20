@@ -12,7 +12,7 @@ statements. Statement can be the symbol's assignment, assembler's pseudo-operati
 Pseudo-operations begins from `.` character. Symbol assignment is in following form:
 `symbolName=expression`.
 
-If line is too long, it can be splitted into small parts by using `\` at end of line,
+If line is too long, it can be splitted into smaller parts by using `\` at end of line,
 likewise as in C/C++ language. 
 
 Statement can be separated in single line by semicolon `;`. Like that:
@@ -32,12 +32,13 @@ kernel names,section names and scope names are case-sensitive.
 ### Symbols
 
 CRLX assembler operates on the symbols. The symbol is value that can be a absolute value or
-it can refer to some place in binary code. Special symbol that is always defined refers to
-current place of a binary code. This is `.` and is called in this manual as output counter.
+it can refer to some place in binary code. Special symbol that is always defined to
+refers to current place of a binary code.
+This is `.` and is called in this manual as output counter.
 Symbol names can contains alphanumeric characters, `.` and `_`. First character
 must not be a digit. This same rules concerns a labels.
 
-Label are symbol that can not be redefined.
+Label is symbol that can not be redefined.
 Labels precedes statement and can occurred many times. Like that:
 
 ```
@@ -205,7 +206,7 @@ Any symbol that refer to some code place refer to sections. Between switching ke
 global layout, the last used sections are stored. Next usage of kernel or global layout
 causes switching to this last section.
 
-Special type of sections is configurable sections. These section does not hold any
+Special type of sections are configuration's sections. These section does not hold any
 content (bytes), instead they stores configuration of the kernel or program which
 is defined by specific pseudo operations. Any putting data to these sections is illegal.
 
