@@ -623,7 +623,7 @@ Disable old and buggy behavior for floating point literals and constants.
 
 ### .nomacrocase
 
-Disable ignoring letter's case in macro names (default behaviour).
+Disable ignoring letter's case in macro names.
 
 ### .octa
 
@@ -727,7 +727,7 @@ These pseudo-operations are ignored by CLRX assembler.
 
 Syntax .scope [SCOPENAME]
 
-<!-- Open visbility's scope (if no name specified, then temporary scope). -->
+Open visbility's scope (if no name specified, then temporary scope).
 The labels (except local labels), symbols, scopes and regvars are defined
 inside scopes and visible inside them. The assembler create always global scope at begin.
 If scope doesn't exists then will be created. The nested scopes are allowed even
