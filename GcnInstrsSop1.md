@@ -79,7 +79,7 @@ Alphabetically sorted instruction list:
 #### S_ABS_I32
 
 Opcode: 52 (0x34) for GCN 1.0/1.1; 48 (0x30) for GCN 1.2  
-Syntax: S_NOT_B32 SDST, SSRC0  
+Syntax: S_ABS_B32 SDST, SSRC0  
 Description: Store absolute signed value of the SSRC0 into SDST.
 If result is non-zero, store 1 to SCC, otherwise store 0 to SCC.  
 Operation:  
@@ -105,14 +105,14 @@ SCC = EXEC!=0
 #### S_ANDN2_SAVEEXEC_B64
 
 Opcode: 39 (0x27) for GCN 1.0/1.1; 35 (0x23) for GCN 1.2  
-Syntax: S_AND_SAVEEXEC_B64 SDST(2), SSRC0(2)  
+Syntax: S_ANDN2_SAVEEXEC_B64 SDST(2), SSRC0(2)  
 Description: Store EXEC register to SDST. Make bitwise AND on SSRC0 and negated EXEC
 and store result to EXEC. If result is non-zero, store 1 to SCC, otherwise store 0 to SCC.
 SDST and SSRC0 are 64-bit.  
 Operation:  
 ```
 SDST = EXEC
-EXEC = SSRC0 & EXEC
+EXEC = SSRC0 & ~EXEC
 SCC = EXEC!=0
 ```
 
@@ -143,12 +143,12 @@ SCC = SDST!=0
 #### S_BCNT1_I32_B32
 
 Opcode: 15 (0xf) for GCN 1.0/1.1; 12 (0xc) for GCN 1.2  
-Syntax: S_BCNT1_I32_B65 SDST, SSRC0  
+Syntax: S_BCNT1_I32_B64 SDST, SSRC0  
 Description: Count one bits in SSRC0 and store result to SDST.
 If result is non-zero, store 1 to SCC, otherwise store 0 to SCC.  
 Operation:  
 ```
-SDST = SDST(SSRC0)
+SDST = BITCOUNT(SSRC0)
 SCC = SDST!=0
 ```
 
@@ -580,6 +580,16 @@ Description: Return from exception (store TTMP[0:1] to PC ???).
 Operation: ???  
 ```
 PC = TTMP[0:1]
+```
+
+#### S_SET_GPR_IDX_IDX
+
+Opcode: 50 (0x32) for GCN 1.2  
+Syntax S_SET_GPR_IDX_IDX SSRC0(1)  
+Description: Move lowest 8 bits from SSRC0 to lowest 8 bits M0.  
+Operation:  
+```
+M0 = (M0 & 0xffffff00) | (SSRC0 & 0xff)
 ```
 
 #### S_SETPC_B64
