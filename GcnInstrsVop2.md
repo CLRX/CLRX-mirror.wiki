@@ -530,7 +530,7 @@ Opcode: 293 (0x125) for GCN 1.2
 Syntax: V_MADAK_F16 VDST, SRC0, SRC1, FLOAT16LIT  
 Description: Multiply FP16 value from SRC0 with FP16 value from SRC1 and add
 the constant literal FLOATLIT16; and store result to VDST. Constant literal follows
-after instruction word. It flush denormals.  
+after instruction word.  
 Operation:
 ```
 VDST = ASHALF(SRC0) * ASHALF(SRC1) + ASHALF(FLOAT16LIT)
@@ -556,7 +556,7 @@ Opcode: 292 (0x124) for GCN 1.2
 Syntax: V_MADMK_F16 VDST, SRC0, FLOAT16LIT, SRC1  
 Description: Multiply FP16 value from SRC0 with the constant literal FLOAT16LIT and add
 FP16 value from SRC1; and store result to VDST. Constant literal follows
-after instruction word. It flush denormals.  
+after instruction word.  
 Operation:
 ```
 VDST = ASHALF(SRC0) * ASHALF(FLOAT16LIT) + ASHALF(SRC1)
@@ -599,6 +599,18 @@ Operation:
 VDST = MAX(ASFLOAT(SRC0), ASFLOAT(SRC1))
 ```
 
+#### V_MAX_I16
+
+Opcode VOP2: 48 (0x30) for GCN 1.2  
+Opcode VOP3A: 304 (0x130) for GCN 1.2  
+Syntax: V_MIN_i16 VDST, SRC0, SRC1  
+Description: Choose largest signed 16-bit value from SRC0 and SRC1,
+and store result to VDST.  
+Operation:  
+```
+VDST = MAX((INT16)SRC0, (INT16)SRC1)
+```
+
 #### V_MAX_I32
 
 Opcode VOP2: 18 (0x12) for GCN 1.0/1.1; 13 (0xd) for GCN 1.2  
@@ -624,6 +636,18 @@ if (!ISNAN(ASFLOAT(SRC1)))
     VDST = MAX(ASFLOAT(SRC0), ASFLOAT(SRC1))
 else
     VDST = NaN
+```
+
+#### V_MAX_U16
+
+Opcode VOP2: 47 (0x2f) for GCN 1.2  
+Opcode VOP3A: 303 (0x12f) for GCN 1.2  
+Syntax: V_MAX_U16 VDST, SRC0, SRC1  
+Description: Choose largest unsigned 16-bit value from SRC0 and SRC1,
+and store result to VDST.  
+Operation:  
+```
+VDST = MAX(SRC0&0xffff, SRC1&0xffff)
 ```
 
 #### V_MAX_U32
@@ -689,7 +713,7 @@ Operation:
 VDST = MIN(ASFLOAT(SRC0), ASFLOAT(SRC1))
 ```
 
-#### V_MIN_i16
+#### V_MIN_I16
 
 Opcode VOP2: 50 (0x32) for GCN 1.2  
 Opcode VOP3A: 306 (0x132) for GCN 1.2  
