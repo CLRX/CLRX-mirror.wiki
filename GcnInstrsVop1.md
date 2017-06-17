@@ -347,8 +347,8 @@ Opcode VOP1: 10 (0xa)
 Opcode VOP3A: 394 (0x18a) for GCN 1.0/1.1; 330 (0x14a) for GCN 1.2  
 Syntax: V_CVT_F16_F32 VDST, SRC0  
 Description: Convert single FP value to half floating point value with rounding from
-MODE register (single FP rounding mode), and store result to VDST.
-If absolute value is too high, then store -/+infinity to VDST.
+MODE register (single FP rounding mode for GCN 1.0, double FP rounding modefor GCN 1.2),
+and store result to VDST. If absolute value is too high, then store -/+infinity to VDST.
 In GCN 1.2 flushing denormals controlled by MODE. In GCN 1.0/1.1, denormals are enabled.  
 Operation:  
 ```
@@ -655,8 +655,7 @@ if (!ISNAN(ASDOUBLE(SRC0)))
 Opcode VOP1: 65 (0x41) for GCN 1.2  
 Opcode VOP3A: 385 (0x181) for GCN 1.2  
 Syntax: V_EXP_F16 VDST, SRC0  
-Description: Approximate power of two from half FP value SRC0 and store it to VDST.
-Instruction always handles dernomals in output regardless floatmode in MODE register.  
+Description: Approximate power of two from half FP value SRC0 and store it to VDST.  
 Operation:  
 ```
 VDST = APPROX_POW2(ASHALF(SRC0))
@@ -948,8 +947,7 @@ Opcode VOP1: 64 (0x40) for GCN 1.2
 Opcode VOP3A: 384 (0x180) for GCN 1.2  
 Syntax: V_LOG_F16 VDST, SRC0  
 Description: Approximate logarithm of base 2 from half floating point value SRC0, and store
-result to VDST. If SRC0 is negative then store -NaN to VDST.
-This instruction handle denormalized values regardless FLOAT MODE register setup.  
+result to VDST. If SRC0 is negative then store -NaN to VDST.  
 Operation:  
 ```
 HALF F = ASHALF(SRC0)
@@ -1257,8 +1255,7 @@ Opcode VOP1: 63 (0x3f) for GCN 1.2
 Opcode VOP3A: 383 (0x17f) for GCN 1.2  
 Syntax: V_RSQ_F16 VDST, SRC0  
 Description: Approximate reciprocal square root from half floating point value SRC0 and
-store it to VDST. If SRC0 is negative value, store -NAN to VDST.
-This instruction doesn't handle denormalized values regardless FLOAT MODE register setup.  
+store it to VDST. If SRC0 is negative value, store -NAN to VDST.  
 Operation:  
 ```
 VDST = APPROX_RSQRT(ASHALF(SRC0))
