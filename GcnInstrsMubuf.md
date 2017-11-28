@@ -26,7 +26,7 @@ Bits  | Name     | Description
 55    | TFE      | Texture Fail Enable ???
 56-63 | SOFFSET  | Scalar base offset operand
 
-List of fields for the MUBUF encoding (GCN 1.2):
+List of fields for the MUBUF encoding (GCN 1.2/1.4):
 
 Bits  | Name     | Description
 ------|----------|------------------------------
@@ -120,7 +120,7 @@ List of the MUBUF instructions by opcode (GCN 1.0/1.1):
  112 (0x70) |   ✓   |   ✓   | BUFFER_WBINVL1_SC
  113 (0x71) |   ✓   |   ✓   | BUFFER_WBINVL1
 
-List of the MUBUF instructions by opcode (GCN 1.2):
+List of the MUBUF instructions by opcode (GCN 1.2/1.4):
 
  Opcode     | Mnemonic
 ------------|------------------------------
@@ -154,6 +154,8 @@ List of the MUBUF instructions by opcode (GCN 1.2):
  29 (0x1d)  | BUFFER_STORE_DWORDX2
  30 (0x1e)  | BUFFER_STORE_DWORDX3
  31 (0x1f)  | BUFFER_STORE_DWORDX4
+ 38 (0x26)  | BUFFER_LOAD_FORMAT_D16_HI_X
+ 39 (0x27)  | BUFFER_STORE_FORMAT_D16_HI_X
  61 (0x3d)  | BUFFER_STORE_LDS_DWORD
  62 (0x3e)  | BUFFER_WBINVL1
  63 (0x3f)  | BUFFER_WBINVL1_VOL
@@ -726,34 +728,34 @@ VDATA = LOAD_FORMAT_D16_X(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
 #### BUFFER_LOAD_FORMAT_D16_XY
 
 Opcode: 9 (0x9)  
-Syntax: BUFFER_LOAD_FORMAT_D16_XY VDATA(2), VADDR(1:2), SRSRC(4), SOFFSET  
+Syntax: BUFFER_LOAD_FORMAT_D16_XY VDATA, VADDR(1:2), SRSRC(4), SOFFSET  
 Description: Load the first two components of the element from SRSRC resource
 including format from SRSRC. Store result as 16-bit value (half FP or 16-bit integer).  
 Operation:  
 ```
-VDATA[0] = LOAD_FORMAT_D16_XY(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
+VDATA = LOAD_FORMAT_D16_XY(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
 ```
 
 #### BUFFER_LOAD_FORMAT_D16_XYZ
 
 Opcode: 10 (0xa)  
-Syntax: BUFFER_LOAD_FORMAT_D16_XYZ VDATA(3), VADDR(1:2), SRSRC(4), SOFFSET  
+Syntax: BUFFER_LOAD_FORMAT_D16_XYZ VDATA(2), VADDR(1:2), SRSRC(4), SOFFSET  
 Description: Load the first three components of the element from SRSRC resource
 including format from SRSRC. Store result as 16-bit value (half FP or 16-bit integer).  
 Operation:  
 ```
-VDATA[0] = LOAD_FORMAT_D16_XYZ(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
+VDATA = LOAD_FORMAT_D16_XYZ(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
 ```
 
 #### BUFFER_LOAD_FORMAT_D16_XYZW
 
 Opcode: 11 (0xb)  
-Syntax: BUFFER_LOAD_FORMAT_D16_XYZW VDATA(4), VADDR(1:2), SRSRC(4), SOFFSET  
+Syntax: BUFFER_LOAD_FORMAT_D16_XYZW VDATA(2), VADDR(1:2), SRSRC(4), SOFFSET  
 Description: Load the all four components of the element from SRSRC resource 
 including format from SRSRC. Store result as 16-bit value (half FP or 16-bit integer).  
 Operation:  
 ```
-VDATA[0] = LOAD_FORMAT_D16_XYZW(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
+VDATA = LOAD_FORMAT_D16_XYZW(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
 ```
 
 #### BUFFER_LOAD_FORMAT_X
@@ -775,7 +777,7 @@ Description: Load the first two components of the element from SRSRC resource
 including format from SRSRC.  
 Operation:  
 ```
-VDATA[0] = LOAD_FORMAT_XY(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
+VDATA = LOAD_FORMAT_XY(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
 ```
 
 #### BUFFER_LOAD_FORMAT_XYZ
@@ -786,7 +788,7 @@ Description: Load the first three components of the element from SRSRC resource
 including format from SRSRC.  
 Operation:  
 ```
-VDATA[0] = LOAD_FORMAT_XYZ(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
+VDATA = LOAD_FORMAT_XYZ(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
 ```
 
 #### BUFFER_LOAD_FORMAT_XYZW
@@ -797,7 +799,7 @@ Description: Load the all four components of the element from SRSRC resource
 including format from SRSRC.  
 Operation:  
 ```
-VDATA[0] = LOAD_FORMAT_XYZW(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
+VDATA = LOAD_FORMAT_XYZW(SRSRC, VADDR(1:2), SOFFSET, OFFSET)
 ```
 
 #### BUFFER_LOAD_SBYTE
@@ -913,7 +915,7 @@ STORE_FORMAT_D16_X(SRSRC, VADDR(1:2), SOFFSET, OFFSET, VDATA)
 #### BUFFER_STORE_FORMAT_D16_XY
 
 Opcode: 13 (0xd)  
-Syntax: BUFFER_STORE_FORMAT_D16_XY VDATA(2), VADDR(1:2), SRSRC(4), SOFFSET  
+Syntax: BUFFER_STORE_FORMAT_D16_XY VDATA, VADDR(1:2), SRSRC(4), SOFFSET  
 Description: Store the first two components of the element into SRSRC resource
 including format from SRSRC. Treat input as 16-bit value (half FP or 16-bit integer).  
 Operation:  
@@ -924,7 +926,7 @@ STORE_FORMAT_D16_XY(SRSRC, VADDR(1:2), SOFFSET, OFFSET, VDATA)
 #### BUFFER_STORE_FORMAT_D16_XYZ
 
 Opcode: 14 (0xe)  
-Syntax: BUFFER_STORE_FORMAT_D16_XYZ VDATA(3), VADDR(1:2), SRSRC(4), SOFFSET  
+Syntax: BUFFER_STORE_FORMAT_D16_XYZ VDATA(2), VADDR(1:2), SRSRC(4), SOFFSET  
 Description: Store the first three components of the element into SRSRC resource
 including format from SRSRC. Treat input as 16-bit value (half FP or 16-bit integer).  
 Operation:  
@@ -935,7 +937,7 @@ STORE_FORMAT_D16_XYZ(SRSRC, VADDR(1:2), SOFFSET, OFFSET, VDATA)
 #### BUFFER_STORE_FORMAT_D16_XYZW
 
 Opcode: 15 (0xf)  
-Syntax: BUFFER_STORE_FORMAT_D16_XYZW VDATA(4), VADDR(1:2), SRSRC(4), SOFFSET  
+Syntax: BUFFER_STORE_FORMAT_D16_XYZW VDATA(2), VADDR(1:2), SRSRC(4), SOFFSET  
 Description: Store the all components of the element into SRSRC resource
 including format from SRSRC. Treat input as 16-bit value (half FP or 16-bit integer).  
 Operation:  
