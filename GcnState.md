@@ -99,7 +99,7 @@ Table of fields for STATUS Register:
  0-3    | FP_ROUND  | Set round modes for single and double precision
  4-7    | FP_DENORM | Set denormal mode for single and double precision
  8      | DX10_CLAMP | Treat NaNs as In DX10 mode (used by vector ALU)
- 9      | IEEE      | AKA IEEE_mode: when enabled does IEEE-correct NaN handling, but disables VOP3 output modifiers
+ 9      | IEEE      | IEEE mode ???
  10     | LOD_CLAMPED | Sticky bit for LOD clamping
  11     | DEBUG     | Forces the wavefront to jump to exception handler
  12-18  | EXCP_EN   | Enable mask for exceptions
