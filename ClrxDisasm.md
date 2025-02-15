@@ -1,6 +1,6 @@
 ## CLRadeonExtender Disassembler
 
-The CLRadeonExtender provides a disassembler that can disassemble code
+The CLRadeonExtender provides the disassembler that can disassemble code
 for the Radeon GPU's based on the GCN 1.0/1.1/1.2/1.4 (AMD VEGA) architecture.
 Program is called `clrxdisasm`.
 
@@ -9,9 +9,9 @@ GalliumCompute kernel binaries. It displays instructions of the code and optiona
 structure of the binaries (kernels and their configuration). Output of that program
 can be used as input to the CLRX assembler if option '--all' will be used.
 
-A disassembler can detect automatically binary format, bitness of the binary.
+The disassembler can detect automatically binary format, bitness of the binary.
 
-### Invoking a disassembler
+### Invoking the disassembler
 
 The `clrxdisasm` can be invoked in following way:
 
